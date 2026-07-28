@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Genie Freshdesk Ticket Sender",
+  "version": "1.0.0",
+  "description": "Extracts active Freshdesk ticket data directly from the DOM and transfers to Genie Web App instantly without APIs.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.freshdesk.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Send to Genie"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.freshdesk.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
